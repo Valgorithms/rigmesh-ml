@@ -1,0 +1,59 @@
+{
+    "name": "valgorithms/rigmesh-ml",
+    "description": "OS-agnostic distributed ML model registry, SHA-256 verification, binary RM01 tensor transport, and pluggable Python/OpenVINO/ONNX inference workers for rigmesh.",
+    "type": "library",
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Valgorithms/rigmesh-protocol.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Valgorithms/rigmesh-security.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Valgorithms/rigmesh-transport.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Valgorithms/rigmesh-jobs.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Valgorithms/rigmesh-storage.git"
+        }
+    ],
+    "require": {
+        "php": "^8.6",
+        "ext-sodium": "*",
+        "react/event-loop": "^1.5",
+        "react/promise": "^3.2",
+        "react/socket": "^1.16",
+        "valgorithms/rigmesh-jobs": "dev-master",
+        "valgorithms/rigmesh-protocol": "dev-master",
+        "valgorithms/rigmesh-storage": "dev-master"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Valgorithms\\Rigmesh\\Ml\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Valgorithms\\Rigmesh\\Ml\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
