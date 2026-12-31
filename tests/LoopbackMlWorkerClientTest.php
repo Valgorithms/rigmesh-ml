@@ -51,6 +51,9 @@ final class LoopbackMlWorkerClientTest extends TestCase
         $token = bin2hex(random_bytes(16));
         $script = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'python' . DIRECTORY_SEPARATOR . 'rigmesh_ml_worker.py';
         $pyCmd = LoopbackMlWorkerClient::defaultPythonCommand();
+        if (!LoopbackMlWorkerClient::isPython3Available($pyCmd)) {
+            self::markTestSkipped('Python 3 runtime unavailable on this host (untested).');
+        }
 
         $stdoutFile = $dir . DIRECTORY_SEPARATOR . 'worker.out';
         $stderrFile = $dir . DIRECTORY_SEPARATOR . 'worker.err';
